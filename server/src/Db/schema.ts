@@ -19,6 +19,7 @@ export const orders = pgTable("orders",{
     customerId:integer("customer_id").notNull().references(() => customers.id,{onDelete:"cascade"}),
     description:text("description"),
     status:orderStatus("status").default("pending").notNull(),
+    amount: integer("amount").notNull(),
     dueDate: date("due_date"),
    createdAt:timestamp("created_at").notNull().defaultNow(),
 })
