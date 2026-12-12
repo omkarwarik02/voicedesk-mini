@@ -10,7 +10,7 @@ export const OrderItemInput = z.object({
 
 
 export const CreateOrderInput = z.object({
-customerName:z.string().trim().min(1,"Customer name is required"),
+customerName: z.string({ error: "Customer name is required" }).trim().min(1, "Customer name is required"),
 description:z.string().optional(),
 amount:z.number().int().nonnegative(),
 dueDate:z.iso.date().optional(),
